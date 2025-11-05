@@ -99,12 +99,18 @@ class Ui_Form(object):
         chk6Status = a(bool(self.checkBox_6.isChecked()))
         chkl.append(chk6Status)
         config = configparser.ConfigParser()
-        config.read('config.ini',encoding='utf-8')
+        # 获取配置文件的绝对路径
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        config_path = os.path.join(script_dir, 'config.ini')
+        config.read(config_path, encoding='utf-8')
+        # 如果'TYPES'部分不存在，则添加它
+        if not config.has_section('TYPES'):
+            config.add_section('TYPES')
         config.set('TYPES', 'avatar', chkl[0])
         config.set('TYPES', 'Chart', chkl[1])
         config.set('TYPES', 'IllustrationBlur', chkl[2])
         config.set('TYPES', 'IllustrationLowRes', chkl[3])
         config.set('TYPES', 'Illustration', chkl[4])
         config.set('TYPES', 'music', chkl[5])
-        with open('config.ini', 'w', encoding='utf-8') as f:
+        with open(config_path, 'w', encoding='utf-8') as f:
             config.write(f)
